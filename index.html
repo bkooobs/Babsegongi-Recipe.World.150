@@ -81,8 +81,11 @@ a{color:var(--terra-ink)}
 }
 .hero h1 em{font-style:normal;color:var(--terra);display:inline-block;white-space:nowrap}
 .hero-sub{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
-.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .hero-tag{font-size:12px;font-weight:700;color:var(--terra-ink);background:var(--terra-soft);border:1px solid var(--terra-line);padding:4px 10px;border-radius:999px}
+.hero-best{font-family:inherit;font-size:12px;font-weight:900;color:#FFFDF8;background:var(--terra);border:1px solid var(--terra);padding:4px 11px;border-radius:999px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;line-height:1.45;box-shadow:0 8px 16px -12px rgba(192,65,46,.85);transition:transform .12s,filter .15s}
+.hero-best:hover{filter:brightness(1.08)}
+.hero-best:active{transform:scale(.96)}
 
 /* ---------- 5-VOLUME COVER SHELF ---------- */
 .shelf{margin-top:16px}
@@ -432,6 +435,9 @@ main{max-width:1120px;margin:0 auto;padding:8px 14px calc(120px + env(safe-area-
 .sheet-photo{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#EFE6D8;margin:2px 0 14px;box-shadow:var(--shadow)}
 .sheet-photo img{position:absolute;display:block;max-width:none;width:551.47%;height:500%;left:calc(var(--sx) * -110.294% - 5.147%);top:calc(var(--sy) * -100%)}
 .sheet-title{margin:6px 0 6px;font-size:clamp(22px,5.8vw,28px);font-weight:900;line-height:1.25;letter-spacing:-0.03em;word-break:keep-all}
+.sheet-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:6px 0 6px}
+.sheet-title-row .sheet-title{margin:0;min-width:0}
+.sheet-title-row .book-cta{flex:0 0 auto;white-space:nowrap}
 .sheet-desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;word-break:keep-all}
 .sheet-sub{margin:-2px 0 8px;color:var(--terra-ink);font-size:14px;font-weight:800;letter-spacing:-0.01em}
 .fix-when{font-weight:900;color:var(--ink)}
@@ -530,7 +536,6 @@ mark.hl{background:transparent;color:var(--terra-ink);font-weight:900}
 .book-cta:hover{background:var(--terra-soft);border-color:var(--terra)}
 .book-cta:active{transform:scale(.97)}
 .step-panel-hd{flex-wrap:wrap;row-gap:6px}
-.step-panel-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .step-main{flex:1 1 auto;min-width:0;display:flex;gap:10px;align-items:flex-start}
 .step-t{flex:1 1 auto;min-width:0}
 .step-thumb{
@@ -768,10 +773,11 @@ mark.hl{background:transparent;color:var(--terra-ink);font-weight:900}
     <h1>밥세공기 집밥레시피 <em>세계요리 편 150선</em></h1>
   </div>
   <p class="hero-sub">밥세공기 | 집밥레시피 — 전 3권 150선(양식 50 · 일식 50 · 중식 50), 실패 방지 꿀팁까지 한 손에</p>
-  <div class="hero-tags" aria-hidden="true">
-    <span class="hero-tag">세계요리 편 최종본</span>
-    <span class="hero-tag">전 3권 150선</span>
-    <span class="hero-tag">실패 방지 꿀팁 150편</span>
+  <div class="hero-tags">
+    <span class="hero-tag" aria-hidden="true">세계요리 편 최종본</span>
+    <span class="hero-tag" aria-hidden="true">전 3권 150선</span>
+    <span class="hero-tag" aria-hidden="true">실패 방지 꿀팁 150편</span>
+    <button class="hero-best" id="best-jump" type="button">★ 베스트 15 · 책자형 →</button>
   </div>
   <div class="shelf" id="shelf" role="group" aria-label="전 3권 표지">
     <div class="shelf-row">
@@ -861,7 +867,10 @@ mark.hl{background:transparent;color:var(--terra-ink);font-weight:900}
     </div>
     <div class="sheet-scroll" id="m-scroll">
       <div class="sheet-photo"><img id="m-photo" width="1800" height="1020" alt="" decoding="async"></div>
-      <h2 class="sheet-title" id="m-title"></h2>
+      <div class="sheet-title-row">
+        <h2 class="sheet-title" id="m-title"></h2>
+        <button class="book-cta" id="m-book-open" type="button">📖 책자형으로 보기</button>
+      </div>
       <p class="sheet-sub" id="m-subtitle" hidden></p>
       <p class="sheet-desc" id="m-desc"></p>
       <div class="sheet-meta" id="m-meta"></div>
@@ -879,10 +888,7 @@ mark.hl{background:transparent;color:var(--terra-ink);font-weight:900}
 
       <section class="panel" aria-labelledby="step-hd">
         <div class="panel-hd step-panel-hd">
-          <div class="step-panel-title">
-            <h3 id="step-hd">조리 순서</h3>
-            <button class="book-cta" id="m-book-open" type="button">📖 책자형으로 보기</button>
-          </div>
+          <h3 id="step-hd">조리 순서</h3>
           <small><mark class="hl">붉은 글씨</mark> = 불 세기 · 시간</small>
         </div>
         <ol class="steps" id="m-steps"></ol>
@@ -1116,7 +1122,8 @@ function renderTabs(){
     var c = order[k];
     var on = state.cat === c;
     var label = c;
-    html += '<button type="button" class="tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-cat="' + esc(c) + '">' + esc(label) + '(' + (count[c] || 0) + ')</button>';
+    var cnt = c === BEST ? '' : '(' + (count[c] || 0) + ')';
+    html += '<button type="button" class="tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-cat="' + esc(c) + '">' + esc(label) + cnt + '</button>';
   }
   tabsEl.innerHTML = html;
 }
@@ -1252,6 +1259,17 @@ tabsEl.addEventListener('click', function(e){
   renderChips();
   renderList(true);
   scrollToListTop();
+});
+
+var bestJumpEl = document.getElementById('best-jump');
+if (bestJumpEl) bestJumpEl.addEventListener('click', function(){
+  state.cat = BEST;
+  state.sub = '';
+  if (state.q) { state.q = ''; qEl.value = ''; qClear.hidden = true; }
+  renderTabs();
+  renderChips();
+  renderList(true);
+  scrollToListTop(true);
 });
 
 chipsEl.addEventListener('click', function(e){
