@@ -269,9 +269,10 @@ body.splashing > header,body.splashing > .sticky,body.splashing > main,body.spla
   box-shadow:0 18px 30px -12px rgba(0,0,0,.82);
   margin:0 -10px;
 }
+/* z-order rises left→right so each cover sits on top of the RIGHT strip of the one before it — every cover's title row (제N권·카테고리·50선) stays fully visible */
 .splash-fan img:nth-child(1){transform:rotate(-8deg) translateY(4px);z-index:1}
-.splash-fan img:nth-child(2){transform:translateY(-8px) scale(1.1);z-index:5;box-shadow:0 22px 36px -12px rgba(0,0,0,.88)}
-.splash-fan img:nth-child(3){transform:rotate(8deg) translateY(4px);z-index:1}
+.splash-fan img:nth-child(2){transform:translateY(-8px) scale(1.1);z-index:2;box-shadow:0 22px 36px -12px rgba(0,0,0,.88)}
+.splash-fan img:nth-child(3){transform:rotate(8deg) translateY(4px);z-index:3}
 .splash-sign{
   display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:4px 15px 4px 10px;
   border-radius:999px;background:rgba(255,253,248,.07);border:1px solid rgba(240,211,154,.28);
@@ -292,7 +293,7 @@ body.splashing > header,body.splashing > .sticky,body.splashing > main,body.spla
   .splash-title-main{font-size:34px}
   .splash-num-row{margin:10px 0 8px}
   .splash-fan{height:152px;margin:12px 0 0}
-  .splash-fan img{width:80px}
+  .splash-fan img{width:80px;margin:0 -6px}
   .splash-sign{margin-top:10px;padding:3px 12px 3px 8px;font-size:10.5px}
   .splash-sign img{height:24px}
   .splash-foot{gap:7px}
