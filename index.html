@@ -83,9 +83,68 @@ a{color:var(--terra-ink)}
 .hero-sub{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .hero-tag{font-size:12px;font-weight:700;color:var(--terra-ink);background:var(--terra-soft);border:1px solid var(--terra-line);padding:4px 10px;border-radius:999px}
-.hero-best{font-family:inherit;font-size:12px;font-weight:900;color:#FFFDF8;background:var(--terra);border:1px solid var(--terra);padding:4px 11px;border-radius:999px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;line-height:1.45;box-shadow:0 8px 16px -12px rgba(192,65,46,.85);transition:transform .12s,filter .15s}
-.hero-best:hover{filter:brightness(1.08)}
-.hero-best:active{transform:scale(.96)}
+/* ---------- BEST PHOTO GUIDE BANNER ---------- */
+.best-banner{
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;
+  width:100%;margin:14px 0 0;padding:16px 22px 16px 18px;
+  font-family:inherit;text-align:left;color:#FFF7EA;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(217,170,99,.45);border-radius:20px;
+  background:linear-gradient(125deg,#2B1D17 0%,#5B281B 58%,#9A3B22 100%);
+  box-shadow:0 24px 40px -28px rgba(43,33,26,.8),0 4px 10px -6px rgba(43,33,26,.35),inset 0 1px 0 rgba(255,236,200,.16);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.best-banner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(55% 120% at 100% 0%,rgba(240,190,110,.32) 0%,rgba(240,190,110,0) 62%),
+    radial-gradient(48% 120% at 0% 100%,rgba(192,65,46,.30) 0%,rgba(192,65,46,0) 68%),
+    repeating-linear-gradient(115deg,rgba(255,235,205,.035) 0 1px,transparent 1px 7px);
+}
+.best-banner::after{content:"";position:absolute;inset:5px;border-radius:15px;border:1px solid rgba(217,170,99,.24);pointer-events:none}
+.best-banner > *{position:relative;z-index:1}
+.best-banner:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 28px 44px -26px rgba(43,33,26,.85),0 6px 14px -8px rgba(43,33,26,.4),inset 0 1px 0 rgba(255,236,200,.2)}
+.best-banner:active{transform:scale(.988)}
+.best-banner:focus-visible{outline:3px solid rgba(240,211,154,.9);outline-offset:3px}
+.bb-art{
+  display:grid;place-items:center;width:140px;aspect-ratio:5/4;padding:7px 8px;overflow:hidden;
+  border-radius:22px;border:1.5px solid rgba(240,211,154,.6);
+  background:radial-gradient(130% 130% at 50% 18%,#FFF8EC 0%,#F6E4C6 52%,#E6C48E 100%);
+  box-shadow:inset 0 0 0 3px rgba(255,253,248,.38),0 12px 22px -14px rgba(0,0,0,.65);
+}
+.bb-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(43,33,26,.22))}
+.bb-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.bb-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.17em;color:#F0D39A;line-height:1.2;white-space:nowrap}
+.bb-kicker::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,rgba(240,211,154,.25),rgba(240,211,154,.85))}
+.bb-title{font-size:clamp(20px,2.3vw,27px);font-weight:900;letter-spacing:-.03em;line-height:1.18;color:#FFF8EC;word-break:keep-all}
+.bb-title em{font-style:normal;color:#F2C879}
+.bb-sub{font-size:13px;font-weight:600;color:rgba(255,241,224,.8);line-height:1.45;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.bb-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+  padding:12px 22px;border-radius:999px;white-space:nowrap;
+  font-size:14px;font-weight:900;letter-spacing:-.01em;color:#6B2515;
+  background:linear-gradient(180deg,#FFF8EA 0%,#F1D9AC 100%);
+  box-shadow:0 12px 20px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(154,59,34,.25);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.bb-cta b{display:inline-block;font-weight:900;font-size:15px;line-height:1;transition:transform .18s ease}
+.best-banner:hover .bb-cta b{transform:translateX(3px)}
+@media (max-width:640px){
+  .best-banner{grid-template-columns:auto minmax(0,1fr);gap:9px 12px;margin-top:12px;padding:12px 13px 12px 12px;border-radius:18px}
+  .best-banner::after{inset:4px;border-radius:14px}
+  .bb-art{width:76px;border-radius:15px;padding:4px 5px}
+  .bb-copy{gap:2px}
+  .bb-kicker{font-size:9.5px;letter-spacing:.11em}
+  .bb-kicker::before{display:none}
+  .bb-title{font-size:18px;letter-spacing:-.025em}
+  .bb-sub{font-size:11.5px;line-height:1.4}
+  .bb-cta{grid-column:1/-1;width:100%;padding:9px 14px;font-size:13px}
+  .bb-cta b{font-size:14px}
+}
+@media (max-width:360px){
+  .bb-art{width:68px}
+  .bb-kicker{font-size:8.5px;letter-spacing:.05em}
+  .bb-title{font-size:17px}
+}
 
 /* ---------- 5-VOLUME COVER SHELF ---------- */
 .shelf{margin-top:16px}
@@ -777,8 +836,16 @@ mark.hl{background:transparent;color:var(--terra-ink);font-weight:900}
     <span class="hero-tag" aria-hidden="true">세계요리 편 최종본</span>
     <span class="hero-tag" aria-hidden="true">전 3권 150선</span>
     <span class="hero-tag" aria-hidden="true">실패 방지 꿀팁 150편</span>
-    <button class="hero-best" id="best-jump" type="button">★ 베스트 15 · 책자형 →</button>
   </div>
+  <button type="button" class="best-banner" id="best-jump" aria-label="세계요리 베스트 15 단계별 사진 책자형 보기">
+    <span class="bb-art" aria-hidden="true"><img src="./assets/trio_official.png" width="672" height="541" alt="" decoding="async"></span>
+    <span class="bb-copy">
+      <span class="bb-kicker">★ PHOTO GUIDE · BOOK VIEW</span>
+      <span class="bb-title">세계요리 베스트 <em>15</em></span>
+      <span class="bb-sub">양식·일식·중식 인기 메뉴 · 106장 단계별 사진 책자형</span>
+    </span>
+    <span class="bb-cta">보러가기 <b aria-hidden="true">→</b></span>
+  </button>
   <div class="shelf" id="shelf" role="group" aria-label="전 3권 표지">
     <div class="shelf-row">
       <button type="button" class="cover" data-cover="양식" aria-label="제1권 양식 50선 표지 — 양식 50선 보기">
